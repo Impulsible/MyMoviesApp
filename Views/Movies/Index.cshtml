@@ -1,0 +1,61 @@
+@model IEnumerable<MyMoviesApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "My Movies";
+}
+
+<h1>My Favorite Movies</h1>
+
+<div class="filter-form">
+    <form asp-action="Index" method="get">
+        <div style="margin-bottom: 15px;">
+            <label for="searchString">Title Search:</label>
+            <input type="text" name="searchString" id="searchString" value="@ViewData["CurrentFilter"]" style="padding: 8px; margin-right: 10px; width: 200px;" />
+            
+            <label for="releaseYear" style="margin-left: 15px;">Year (or newer):</label>
+            <input type="number" name="releaseYear" id="releaseYear" value="@ViewData["CurrentYear"]" style="padding: 8px; margin-right: 10px; width: 100px;" />
+            
+            <input type="submit" value="Filter" class="btn btn-primary" style="padding: 8px 16px;" />
+            <a asp-action="Index" class="btn btn-secondary" style="padding: 8px 16px; text-decoration: none; background-color: #6c757d; color: white; border-radius: 4px;">Clear All</a>
+        </div>
+    </form>
+</div>
+
+<p>
+    <a asp-action="Create" class="btn btn-success" style="padding: 8px 16px; text-decoration: none; background-color: #28a745; color: white; border-radius: 4px;">Create New Movie</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Release Date</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.ReleaseDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.Genre)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td class="action-links">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="color: #007bff;">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id" style="color: #17a2b8;">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" style="color: #dc3545;">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No movies found. Click "Create New Movie" to add some!
+    </div>
+}

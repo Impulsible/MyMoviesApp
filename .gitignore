@@ -1,0 +1,19 @@
+﻿## Ignore build outputs
+bin/
+obj/
+*.user
+*.db
+*.cache
+*.log
+
+## Ignore IDE folders
+.vs/
+.vscode/
+.idea/
+
+## Ignore local configuration
+appsettings.Development.json
+/Properties/launchSettings.json
+
+## Ignore publish folder
+/publish/
